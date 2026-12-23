@@ -1,50 +1,50 @@
-# Character Manager — TP5 (Java Visual SIH-6406)
+# Character Manager — TP8 (Java Visual SIH-6406)
 
-Character Manager adalah aplikasi Java berbasis console untuk mengelola koleksi karakter game dengan prinsip Encapsulation. Class `CharacterManager` menyimpan karakter dalam `ArrayList` (Composition), mendukung tambah, cari, hapus, dan pencegahan nama duplikat lewat `equals()`. Sprint ini juga menambahkan fitur analitik: rata-rata level, filter berdasarkan tipe, dan pencarian karakter terkuat.
+Character Manager adalah aplikasi Java dengan arsitektur MVC yang menampilkan daftar karakter game dalam jendela GUI Swing (`MainWindow`), lengkap dengan statistik rata-rata level.
 
-## Screenshot Output
+## Screenshot MainWindow
 
-![Output terminal](images/tp5_1.png)
-![Output terminal](images/tp5_2.png)
+**Sebelum data diubah** (5 karakter, rata-rata level 4.2):
 
-## Fitur
+![MainWindow sebelum](images/tp8_sebelum.png)
 
-| Method | Fungsi |
-|---|---|
-| `addCharacter()` | Menambah karakter, menolak nama duplikat |
-| `findByName()` | Mencari karakter berdasarkan nama |
-| `removeCharacter()` | Menghapus karakter berdasarkan nama |
-| `getAllCharacters()` | Mengembalikan salinan list (defensive copy) |
-| `getAverageLevel()` | Rata-rata level semua karakter |
-| `findByType()` | Semua karakter dengan tipe tertentu |
-| `findStrongest()` | Karakter dengan attackPower tertinggi |
+**Sesudah data diubah** (Freya dan Thor dihapus, sisa 3 karakter, rata-rata level 4.0):
 
-## Fitur Analitik: findStrongest()
+![MainWindow sesudah](images/tp8_sesudah.png)
 
-`findStrongest()` mencari karakter dengan `attackPower` tertinggi.
+## Aliran Data dan MVC
 
-**Rasional desain:**
+Data dibuat di `Main.java`, yang mengisi `CharacterManager` (Model) dengan karakter lewat `addCharacter()`. `Main.java` lalu mengambil daftar karakter dari `getAllCharacters()` dan nilai rata-rata dari `getAverageLevel()`, kemudian mengirim keduanya ke constructor `MainWindow` (View). `MainWindow` hanya menampilkan data tersebut sebagai `JLabel`, tanpa membuat atau menghitung data sendiri. Pemisahan ini sesuai prinsip MVC: Model mengelola data dan perhitungan, View hanya menampilkan, dan `Main` menghubungkan keduanya.
 
-- **Menjaga Encapsulation.** Method hanya mengembalikan satu object `Character`, bukan list, sehingga `ArrayList` internal tidak terekspos dan tidak bisa diubah dari luar class.
-- **Aman untuk list kosong.** Method mengembalikan `null` jika belum ada karakter, sehingga tidak terjadi error saat mengakses elemen pertama.
-- **Single Responsibility.** Logika pencarian berada di `CharacterManager`, bukan di `Main`, sehingga `Main` tetap sederhana dan mudah dibaca.
-- **Berguna sebagai analitik.** Hasilnya bisa dipakai untuk mengetahui karakter paling kuat tanpa membuka seluruh data koleksi.
+## Karakter Baru
+
+| Karakter | Tipe | Level | Alasan pemilihan |
+|---|---|---|---|
+| Freya | HEALER | 2 | Melengkapi data agar keempat tipe karakter ada, dan level rendah menguji tampilan nilai kecil |
+| Thor | WARRIOR | 7 | Level tertinggi di daftar, sehingga terlihat jelas pengaruhnya pada rata-rata |
+
+Rata-rata level awal: (5 + 3 + 4 + 2 + 7) ÷ 5 = **4.2**.
+
+Untuk membuktikan statistik ikut berubah, Freya dan Thor dihapus dari `Main.java`. Rata-rata level menjadi (5 + 3 + 4) ÷ 3 = **4.0**.
 
 ## Struktur Folder
 
 ```
 CharacterManager2/
 ├── images/
-│   └── output.png
+│   ├── tp9_sebelum.png
+│   └── tp9_sesudah.png
 ├── src/
 │   ├── Main.java
 │   └── com/
 │       └── unpri/
 │           └── charactermanager/
-│               └── model/
-│                   ├── Character.java
-│                   ├── CharacterManager.java
-│                   └── CharacterType.java
+│               ├── model/
+│               │   ├── Character.java
+│               │   ├── CharacterManager.java
+│               │   └── CharacterType.java
+│               └── view/
+│                   └── MainWindow.java
 └── README.md
 ```
 
@@ -52,4 +52,4 @@ CharacterManager2/
 
 - **Nama:** Jesslin Felixa Pasaribu
 - **NIM:** 253303621224
-- **Link Google Docs:** [Analisis Reference & Rancangan](https://docs.google.com/document/d/1R37PWM7EQfMfSPVGtl7gUDmswfWchtKMdgTJwyiKM6Y/edit?usp=sharing)
+- **Link Google Docs (Bagian D):** [Analisis GUI & MVC](https://docs.google.com/document/d/1PZhb4R-ZhsXDEG8b6dzybiCUA1yngl1D239ZFHd1rNM/edit?usp=sharing)
