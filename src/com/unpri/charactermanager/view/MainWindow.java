@@ -26,12 +26,22 @@ public class MainWindow extends JFrame {
         setLocationRelativeTo(null);
     }
 
-    private void initComponents() {
-        mainPanel = new JPanel();                 // container utama
+      private void initComponents() {
+        mainPanel = new JPanel();
 
-        JLabel titleLabel = new JLabel("=== Daftar Karakter ===");
-        mainPanel.add(titleLabel);                 // tambahkan judul ke panel
+        JLabel titleLabel = new JLabel("=== Daftar Karakter (" + characterList.size() + ") ===");
+        mainPanel.add(titleLabel);
 
-        add(mainPanel);   // "add" di sini method milik JFrame (this), menempatkan panel ke jendela
+        // Loop setiap Character, buat SATU JLabel baru untuk masing-masing
+        for (Character c : characterList) {
+            String info = c.getName() + " | " + c.getType() +
+                          " | Lv." + c.getLevel() +
+                          " | HP:" + c.getHitPoints() +
+                          " | ATK:" + c.getAttackPower();
+            JLabel characterLabel = new JLabel(info);
+            mainPanel.add(characterLabel);   // setiap karakter mendapat JLabel sendiri
+        }
+
+        add(mainPanel);
     }
 }
