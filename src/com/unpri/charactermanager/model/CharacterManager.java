@@ -69,4 +69,52 @@ public class CharacterManager {
         return new ArrayList<>(characterList);        // defensive copy — lihat Halaman 7 untuk eksperimen
     }
 
+        /**
+     * Menghitung rata-rata level seluruh karakter.
+     * @return rata-rata level, atau 0 jika list kosong
+     */
+    public double getAverageLevel() {
+        if (characterList.isEmpty()) {
+            return 0;                         // hindari pembagian oleh nol
+        }
+        int total = 0;
+        for (Character c : characterList) {
+            total += c.getLevel();
+        }
+        return (double) total / characterList.size();   // cast agar hasil desimal
+    }
+
+    /**
+     * Mencari semua karakter dengan tipe tertentu.
+     * @return list baru berisi karakter bertipe tersebut (kosong jika tidak ada)
+     */
+    public ArrayList<Character> findByType(CharacterType type) {
+        ArrayList<Character> hasil = new ArrayList<>();   // list baru, bukan characterList asli
+        for (Character c : characterList) {
+            if (c.getType() == type) {                    // enum dibandingkan dengan ==
+                hasil.add(c);
+            }
+        }
+        return hasil;
+    }
+
+        /**
+     * Mencari karakter dengan attackPower tertinggi.
+     * Hanya mengembalikan satu object Character, bukan list,
+     * sehingga ArrayList internal tidak terekspos ke luar class.
+     *
+     * @return karakter terkuat, atau null jika belum ada karakter
+     */
+    public Character findStrongest() {
+        if (characterList.isEmpty()) {
+            return null;                      // hindari error pada list kosong
+        }
+        Character strongest = characterList.get(0);
+        for (Character c : characterList) {
+            if (c.getAttackPower() > strongest.getAttackPower()) {
+                strongest = c;
+            }
+        }
+        return strongest;
+    }
 }   // kurung kurawal penutup class CharacterManager

@@ -59,6 +59,20 @@ public class Main {
         System.out.println("Total di manager asli: " + manager.getTotalCharacters());
         System.out.println("Total di salinan list : " + salinanList.size());
 
+                // ===== MINI-CHALLENGE =====
+        System.out.println("\n--- Mini-Challenge ---");
+        System.out.println("Rata-rata level: " + manager.getAverageLevel());
+
+        System.out.println("Karakter bertipe WARRIOR:");
+        for (Character c : manager.findByType(CharacterType.WARRIOR)) {
+            System.out.println(c);
+        }
+
+        System.out.println("Karakter bertipe HEALER: " + manager.findByType(CharacterType.HEALER).size());
+
+        System.out.println("\n--- Karakter Terkuat ---");
+        Character terkuat = manager.findStrongest();
+        System.out.println(terkuat != null ? terkuat : "Belum ada karakter");
 
     }
 }
