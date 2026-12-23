@@ -14,10 +14,12 @@ public class MainWindow extends JFrame {
 
     private JPanel mainPanel;
     private ArrayList<Character> characterList;   // data yang akan ditampilkan
+    private double averageLevel;   // nilai statistik, dihitung di Model
 
-    public MainWindow(ArrayList<Character> characterList) {
-        super("Character Manager v0.3");    // judul title bar
-        this.characterList = characterList;  // simpan data yang diterima dari Main.java
+      public MainWindow(ArrayList<Character> characterList, double averageLevel) {
+        super("Character Manager v0.3");
+        this.characterList = characterList;
+        this.averageLevel = averageLevel;
 
         initComponents();
 
@@ -41,6 +43,10 @@ public class MainWindow extends JFrame {
             JLabel characterLabel = new JLabel(info);
             mainPanel.add(characterLabel);   // setiap karakter mendapat JLabel sendiri
         }
+
+         // Statistik: hanya MENAMPILKAN angka yang sudah dihitung di Model
+        JLabel statLabel = new JLabel("Rata-rata Level: " + String.format("%.1f", averageLevel));
+        mainPanel.add(statLabel);
 
         add(mainPanel);
     }
