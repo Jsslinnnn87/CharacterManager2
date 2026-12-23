@@ -1,12 +1,11 @@
 package com.unpri.charactermanager.model;
-
 /**
  * Merepresentasikan satu karakter dalam aplikasi Character Manager.
  * Menerapkan prinsip Encapsulation: semua atribut private,
  * akses hanya melalui getter/setter.
  */
-public class Character {
 
+public class Character {
     // ===== ATRIBUT (private — tidak bisa diakses langsung dari luar class) =====
     private int id;
     private String name;
@@ -14,6 +13,7 @@ public class Character {
     private int level;
     private int hitPoints;
     private int attackPower;
+    private int mana;
 
     // ===== CONSTRUCTOR 1: untuk membuat karakter BARU =====
     // Dipakai saat user membuat karakter dari form (belum punya id dari database)
@@ -52,6 +52,7 @@ public class Character {
     public int getLevel() { return level; }
     public int getHitPoints() { return hitPoints; }
     public int getAttackPower() { return attackPower; }
+    public int getMana() { return mana; }
 
     // ===== SETTER: cara AMAN mengubah atribut, dengan VALIDASI =====
     public void setId(int id) {
@@ -65,6 +66,17 @@ public class Character {
         this.level = level;
         this.hitPoints = calculateBaseHP();      // statistik dihitung ULANG setiap level berubah
         this.attackPower = calculateBaseAttack();
+    } //penutup setLevel
+
+    public void setMana(int mana) {
+        if (mana < 0) {
+            throw new IllegalArgumentException("Mana tidak boleh negatif");
+        }
+        this.mana = mana;
+    }
+
+    public boolean isAlive() {
+        return hitPoints > 0;
     }
 
     // ===== toString(): representasi teks object, berguna untuk debugging =====
@@ -75,7 +87,8 @@ public class Character {
                ", type=" + type +
                ", level=" + level +
                ", hp=" + hitPoints +
-               ", atk=" + attackPower + '}';
+               ", atk=" + attackPower +
+               ", mana=" + mana +'}';
     }
 
 }   // kurung kurawal penutup CLASS Character — pastikan jumlah buka/tutup seimbang!

@@ -25,5 +25,10 @@ public class Main {
         System.out.println(">> Nama karakter: " + hero.getName());
         System.out.println(">> Jenis karakter: " + hero.getType());
         System.out.println(">> HP saat ini: " + hero.getHitPoints());
+
+        Character c = new Character("Tester", CharacterType.WARRIOR, 3);
+        c.setMana(50);
+        System.out.println(c);
+        System.out.println("Masih hidup? " + c.isAlive());
     }
 }
