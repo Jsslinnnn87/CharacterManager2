@@ -16,10 +16,15 @@ public class MainWindow extends JFrame {
 
     private JPanel mainPanel;                      // container utama
     private ArrayList<Character> characterList;    // data dari Main.java (Model)
+    private double averageLevel;   // nilai statistik, dihitung di Model
 
-    public MainWindow(ArrayList<Character> characterList) {
-        super("Character Manager v0.4");           // versi naik: sprint #4
-        this.characterList = characterList;
+    public MainWindow(ArrayList<Character> characterList, double averageLevel) {
+    super("Character Manager v0.4");
+    this.characterList = characterList;
+    this.averageLevel = averageLevel;
+
+    initComponents();
+    // ... sisanya (pack, setMinimumSize, dst.) tetap
 
         initComponents();                          // 1. susun semua komponen dulu
 
@@ -41,6 +46,12 @@ public class MainWindow extends JFrame {
         for (Character c : characterList) {          // satu kartu per karakter
             mainPanel.add(createCharacterLabel(c));
         }
+
+        JLabel statLabel = new JLabel("Rata-rata Level: " + String.format("%.1f", averageLevel),
+                              SwingConstants.CENTER);
+        statLabel.setFont(AppTheme.FONT_BODY);
+        statLabel.setForeground(AppTheme.TEXT_MAIN);
+        mainPanel.add(statLabel);
 
         add(mainPanel);                             // pasang panel ke JFrame
     }
