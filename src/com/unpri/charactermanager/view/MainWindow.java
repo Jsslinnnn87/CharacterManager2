@@ -3,6 +3,7 @@ package com.unpri.charactermanager.view;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.GridLayout;
 import java.util.ArrayList;
 import javax.swing.BorderFactory;
@@ -13,10 +14,10 @@ import javax.swing.SwingConstants;
 import com.unpri.charactermanager.model.Character;
 
 public class MainWindow extends JFrame {
-
     private JPanel mainPanel;                      // container utama
     private ArrayList<Character> characterList;    // data dari Main.java (Model)
     private double averageLevel;   // nilai statistik, dihitung di Model
+    private static final int HIGH_LEVEL_THRESHOLD = 5;   // batas level tinggi
 
     public MainWindow(ArrayList<Character> characterList, double averageLevel) {
     super("Character Manager v0.4");
@@ -73,12 +74,16 @@ public class MainWindow extends JFrame {
                     + " | ATK:" + c.getAttackPower();     // hanya MEMBACA lewat getter
 
         JLabel lbl = new JLabel(info);
-        lbl.setFont(AppTheme.FONT_BODY);                          // font isi
-        lbl.setForeground(AppTheme.TEXT_LIGHT);                   // teks putih
+                boolean highLevel = c.getLevel() >= HIGH_LEVEL_THRESHOLD;
+        Color textColor = highLevel ? AppTheme.GOLD : AppTheme.TEXT_LIGHT;
+        lbl.setFont(highLevel ? AppTheme.FONT_BODY.deriveFont(Font.BOLD) : AppTheme.FONT_BODY);
+        lbl.setForeground(textColor);
         lbl.setBackground(AppTheme.colorFor(c.getType()));        // warna dari role
         lbl.setOpaque(true);                                      // WAJIB agar background tampak
-        lbl.setBorder(AppTheme.CARD_BORDER);                      // padding kartu
-        lbl.setToolTipText(AppTheme.describe(c.getType()));       // bantuan saat hover
+        lbl.setBorder(AppTheme.borderFor(c.getType()));
+        lbl.setToolTipText("<html>" + AppTheme.describe(c.getType())
+        + "<br>HP: " + c.getHitPoints()
+        + " | ATK: " + c.getAttackPower() + "</html>");
         lbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); // kursor tangan
         return lbl;
     }

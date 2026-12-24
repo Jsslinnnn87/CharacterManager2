@@ -49,4 +49,11 @@ public final class AppTheme {
             default:      return "Role belum terdaftar";
         }
     }
+
+      /** Border kartu: garis aksen kiri (warna role versi gelap) + padding bersama. */
+    public static Border borderFor(CharacterType type) {
+        return BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 6, 0, 0, colorFor(type).darker()),
+                CARD_BORDER);
+    }
 }
