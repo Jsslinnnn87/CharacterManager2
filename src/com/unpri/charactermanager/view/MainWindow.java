@@ -1,0 +1,106 @@
+package com.unpri.charactermanager.view;
+
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Font;
+import java.awt.GridLayout;
+import javax.swing.JScrollPane;
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.util.ArrayList;
+import javax.swing.BorderFactory;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import com.unpri.charactermanager.model.Character;
+
+public class MainWindow extends JFrame {
+
+    private ArrayList<Character> characterList;
+    private double averageLevel;
+    private static final int HIGH_LEVEL_THRESHOLD = 5;   // batas level tinggi
+
+    public MainWindow(ArrayList<Character> characterList, double averageLevel) {
+        super("Character Manager v0.5");
+        this.characterList = characterList;
+        this.averageLevel = averageLevel;
+
+        initComponents();
+
+        pack();
+        setMinimumSize(new Dimension(560, 380));
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+    }
+
+    private void initComponents() {
+        getContentPane().setBackground(AppTheme.BG_MAIN);
+        setLayout(new BorderLayout());
+
+        add(createHeaderPanel(), BorderLayout.NORTH);
+        add(createListArea(), BorderLayout.CENTER);
+    }
+
+    /** NORTH: judul di kiri, jumlah karakter di kanan. */
+    private JPanel createHeaderPanel() {
+        JPanel header = new JPanel(new BorderLayout());
+        header.setBackground(AppTheme.BG_MAIN);
+        header.setBorder(BorderFactory.createEmptyBorder(16, 16, 8, 16));
+
+        JLabel title = new JLabel("Character Manager");
+        title.setFont(AppTheme.FONT_TITLE);
+        title.setForeground(AppTheme.TEXT_MAIN);
+
+        JLabel count = new JLabel(characterList.size() + " karakter");
+        count.setFont(AppTheme.FONT_BODY);
+        count.setForeground(AppTheme.GOLD);
+
+        header.add(title, BorderLayout.WEST);
+        header.add(count, BorderLayout.EAST);
+        return header;
+    }
+
+        /** CENTER: kartu karakter di dalam JScrollPane. */
+    private JScrollPane createListArea() {
+        JPanel cards = new JPanel(new GridLayout(0, 1, 0, 8));
+        cards.setBackground(AppTheme.BG_MAIN);
+        for (Character c : characterList) {
+            cards.add(createCharacterLabel(c));
+        }
+
+        JPanel holder = new JPanel(new BorderLayout());
+        holder.setBackground(AppTheme.BG_MAIN);
+        holder.setBorder(BorderFactory.createEmptyBorder(8, 16, 8, 8));
+        holder.add(cards, BorderLayout.NORTH);
+
+        JScrollPane scroll = new JScrollPane(holder);
+        scroll.setBorder(null);
+        scroll.getViewport().setBackground(AppTheme.BG_MAIN);
+        scroll.setPreferredSize(new Dimension(460, 280));
+        return scroll;
+    }
+
+    /** Satu kartu karakter (versi Sprint 4). */
+    private JLabel createCharacterLabel(Character c) {
+        String info = c.getName() + " | " + c.getType()
+                    + " | Lv." + c.getLevel()
+                    + " | HP:" + c.getHitPoints()
+                    + " | ATK:" + c.getAttackPower();
+
+        JLabel lbl = new JLabel(info);
+
+        boolean highLevel = c.getLevel() >= HIGH_LEVEL_THRESHOLD;
+        Color textColor = highLevel ? AppTheme.GOLD : AppTheme.TEXT_LIGHT;
+
+        lbl.setFont(highLevel ? AppTheme.FONT_BODY.deriveFont(Font.BOLD) : AppTheme.FONT_BODY);
+        lbl.setForeground(textColor);
+        lbl.setBackground(AppTheme.colorFor(c.getType()));
+        lbl.setOpaque(true);
+        lbl.setBorder(AppTheme.borderFor(c.getType()));
+        lbl.setToolTipText("<html>" + AppTheme.describe(c.getType())
+                + "<br>HP: " + c.getHitPoints()
+                + " | ATK: " + c.getAttackPower() + "</html>");
+        lbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        return lbl;
+    }
+}
