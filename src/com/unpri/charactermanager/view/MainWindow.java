@@ -13,6 +13,9 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import com.unpri.charactermanager.model.Character;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import com.unpri.charactermanager.model.CharacterType;
 
 public class MainWindow extends JFrame {
 
@@ -39,6 +42,7 @@ public class MainWindow extends JFrame {
 
         add(createHeaderPanel(), BorderLayout.NORTH);
         add(createListArea(), BorderLayout.CENTER);
+        add(createLegendPanel(), BorderLayout.EAST);
     }
 
     /** NORTH: judul di kiri, jumlah karakter di kanan. */
@@ -102,5 +106,33 @@ public class MainWindow extends JFrame {
                 + " | ATK: " + c.getAttackPower() + "</html>");
         lbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         return lbl;
+    }
+
+        /** EAST: legenda warna per role, ditumpuk vertikal. */
+    private JPanel createLegendPanel() {
+        JPanel legend = new JPanel();
+        legend.setLayout(new BoxLayout(legend, BoxLayout.Y_AXIS));
+        legend.setBackground(AppTheme.BG_MAIN);
+        legend.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 16));
+
+        JLabel head = new JLabel("Legenda Role");
+        head.setFont(AppTheme.FONT_BODY.deriveFont(Font.BOLD));
+        head.setForeground(AppTheme.TEXT_MAIN);
+        legend.add(head);
+        legend.add(Box.createVerticalStrut(8));
+
+        for (CharacterType type : CharacterType.values()) {
+            JLabel chip = new JLabel(type.name());
+            chip.setOpaque(true);
+            chip.setBackground(AppTheme.colorFor(type));
+            chip.setForeground(AppTheme.TEXT_LIGHT);
+            chip.setFont(AppTheme.FONT_MONO);
+            chip.setBorder(AppTheme.CARD_BORDER);
+            chip.setToolTipText(AppTheme.describe(type));
+            legend.add(chip);
+            legend.add(Box.createVerticalStrut(6));
+        }
+        legend.add(Box.createVerticalGlue());
+        return legend;
     }
 }
