@@ -7,6 +7,7 @@ import java.awt.GridLayout;
 import javax.swing.JScrollPane;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.util.ArrayList;
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
@@ -43,6 +44,7 @@ public class MainWindow extends JFrame {
         add(createHeaderPanel(), BorderLayout.NORTH);
         add(createListArea(), BorderLayout.CENTER);
         add(createLegendPanel(), BorderLayout.EAST);
+        add(createStatusPanel(), BorderLayout.SOUTH);
     }
 
     /** NORTH: judul di kiri, jumlah karakter di kanan. */
@@ -134,5 +136,18 @@ public class MainWindow extends JFrame {
         }
         legend.add(Box.createVerticalGlue());
         return legend;
+    }
+
+        /** SOUTH: bar status rata kiri. */
+    private JPanel createStatusPanel() {
+        JPanel status = new JPanel(new FlowLayout(FlowLayout.LEFT, 16, 6));
+        status.setBackground(AppTheme.BG_STATUS);
+
+        JLabel lbl = new JLabel("Total: " + characterList.size() + " karakter  |  Rata-rata Level: "
+                + String.format("%.1f", averageLevel) + "  |  Siap");
+        lbl.setFont(AppTheme.FONT_MONO);
+        lbl.setForeground(AppTheme.TEXT_MUTED);
+        status.add(lbl);
+        return status;
     }
 }
