@@ -117,4 +117,15 @@ public class CharacterManager {
         }
         return strongest;
     }
+
+    /** Mengembalikan true jika sudah ada karakter bernama sama (tanpa membedakan huruf besar/kecil). */
+public boolean isNameTaken(String name) {
+    for (Character c : getAllCharacters()) {            // memakai method yang sudah ada
+        if (c.getName().equalsIgnoreCase(name)) {       // "arjuna" dianggap sama dengan "Arjuna"
+            return true;
+        }
+    }
+    return false;
+}
+
 }   // kurung kurawal penutup class CharacterManager
