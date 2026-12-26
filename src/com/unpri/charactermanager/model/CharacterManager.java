@@ -9,6 +9,7 @@ import java.util.ArrayList;
 public class CharacterManager {
 
     private ArrayList<Character> characterList;
+    private static final int MAX_CHARACTERS = 20;   // batas jumlah karakter di daftar
 
     public CharacterManager() {
         this.characterList = new ArrayList<>();   // list kosong saat manager pertama dibuat
@@ -20,6 +21,9 @@ public class CharacterManager {
      * @return true jika berhasil ditambahkan, false jika ditolak karena duplikat
      */
     public boolean addCharacter(Character character) {
+        if (characterList.size() >= MAX_CHARACTERS) {
+            throw new IllegalStateException("Daftar penuh, maksimal " + MAX_CHARACTERS + " karakter");
+        }
         if (findByName(character.getName()) != null) {   // cek dulu apakah nama sudah ada
             System.out.println("❌ Gagal: karakter dengan nama '" + character.getName() + "' sudah ada!");
             return false;
@@ -117,4 +121,15 @@ public class CharacterManager {
         }
         return strongest;
     }
+
+    /** Mengembalikan true jika sudah ada karakter bernama sama (tanpa membedakan huruf besar/kecil). */
+public boolean isNameTaken(String name) {
+    for (Character c : getAllCharacters()) {            // memakai method yang sudah ada
+        if (c.getName().equalsIgnoreCase(name)) {       // "arjuna" dianggap sama dengan "Arjuna"
+            return true;
+        }
+    }
+    return false;
+}
+
 }   // kurung kurawal penutup class CharacterManager

@@ -14,10 +14,23 @@ public class Character {
     private int hitPoints;
     private int attackPower;
     private int mana;
+    private static final int MAX_MAGE_LEVEL = 60;   // batas level khusus MAGE
 
     // ===== CONSTRUCTOR 1: untuk membuat karakter BARU =====
     // Dipakai saat user membuat karakter dari form (belum punya id dari database)
     public Character(String name, CharacterType type, int level) {
+         if (name == null || name.isBlank()) {                       // aturan 1: nama wajib
+            throw new IllegalArgumentException("Nama tidak boleh kosong");
+        }
+        if (type == null) {                                         // aturan 2: role wajib
+            throw new IllegalArgumentException("Role wajib dipilih");
+        }
+        if (level < 1 || level > 99) {                              // aturan 3: rentang level
+            throw new IllegalArgumentException("Level harus 1-99");
+        }
+        if (type == CharacterType.MAGE && level > MAX_MAGE_LEVEL) {   // aturan 4: konsistensi role dan level
+            throw new IllegalArgumentException("Level MAGE maksimal " + MAX_MAGE_LEVEL);
+        }
         this.name = name;              // "this" merujuk ke atribut milik object ini
         this.type = type;
         this.level = level;
@@ -62,6 +75,9 @@ public class Character {
     public void setLevel(int level) {
         if (level < 1) {                       // validasi: level tidak boleh kurang dari 1
             throw new IllegalArgumentException("Level minimal adalah 1");
+        }
+                if (type == CharacterType.MAGE && level > MAX_MAGE_LEVEL) {
+            throw new IllegalArgumentException("Level MAGE maksimal " + MAX_MAGE_LEVEL);
         }
         this.level = level;
         this.hitPoints = calculateBaseHP();      // statistik dihitung ULANG setiap level berubah

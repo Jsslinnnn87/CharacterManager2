@@ -20,6 +20,9 @@ public final class AppTheme {
     // Tambahkan DUA konstanta ini ke AppTheme.java (di bagian "Palet warna")
     public static final Color BG_STATUS  = Color.decode("#0d0d1a"); // latar bar status: lebih gelap
     public static final Color TEXT_MUTED = Color.decode("#9d9dbf"); // teks sekunder / metadata
+    // Tambahkan DUA konstanta ini ke AppTheme.java (bagian "Palet warna")
+    public static final Color ERROR   = Color.decode("#ff7675"); // merah terang: terbaca di latar gelap
+    public static final Color SUCCESS = Color.decode("#55efc4"); // hijau terang untuk pesan berhasi
 
     // ---------- Font ----------
     public static final Font FONT_TITLE = new Font("SansSerif", Font.BOLD, 22);   // judul layar
