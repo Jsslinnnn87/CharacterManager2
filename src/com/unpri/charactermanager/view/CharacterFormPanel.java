@@ -105,6 +105,10 @@ public class CharacterFormPanel extends JPanel {
         } catch (IllegalArgumentException ex) {
             showError(ex.getMessage(), levelSpinner);          // tampilkan pesan dari Model apa adanya
             return;
+
+        } catch (IllegalStateException ex) {
+            showError(ex.getMessage(), nameField);
+            return;
         }
 
         nameField.setText("");                                 // 5b. sukses: kosongkan form
@@ -121,6 +125,7 @@ public class CharacterFormPanel extends JPanel {
         if (name.length() < 3 || name.length() > 20)
                                             return "Nama harus 3-20 karakter";       // panjang
         if (!name.matches("[A-Za-z ]+"))    return "Nama hanya huruf dan spasi";     // format
+        if (name.contains("  "))            return "Nama tidak boleh memuat spasi ganda";   // kerapian input
         if (manager.isNameTaken(name))      return "Nama sudah dipakai";             // keunikan (Model)
         return null;
     }
