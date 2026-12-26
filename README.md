@@ -1,52 +1,91 @@
-# Character Manager — TP10 (Java Visual SIH-6406)
+# Character Manager — TP12 (Java Visual SIH-6406)
 
-Character Manager adalah aplikasi Java dengan arsitektur MVC yang menampilkan daftar karakter game dalam jendela GUI Swing. Pada Sprint 4, `MainWindow` dinaikkan dari v0.3 ke v0.4: kartu karakter berwarna menurut role, memakai font dan border dari tema pusat (`AppTheme`), dan menyorot karakter level tinggi.
+Character Manager adalah aplikasi Java dengan arsitektur MVC. Pada Sprint 5, `MainWindow` dinaikkan dari v0.4 ke v0.5: layar kini berstruktur dengan header, panel statistik, daftar karakter berscroll, legenda role, dan bar status, masing-masing memakai Layout Manager yang dipilih secara sadar.
+
+## Wireframe
+
+```
+┌───────────────────────────────────────────────────────────┐
+│ NORTH   Character Manager                      9 karakter │  ← header (BorderLayout)
+│         ┌──────────────┬──────────────┐                   │
+│         │    Total     │   WARRIOR    │                   │  ← statistik (GridLayout 2x2)
+│         ├──────────────┼──────────────┤                   │
+│         │    MAGE      │    ARCHER    │                   │
+│         └──────────────┴──────────────┘                   │
+├──────────────────────────────────────────┬────────────────┤
+│ CENTER                                   │ EAST           │
+│ ┌──────────────────────────────────────┐ │ Legenda Role   │
+│ │ Kartu karakter 1                   ▲ │ │ ┌────────────┐ │
+│ │ Kartu karakter 2                   █ │ │ │ WARRIOR    │ │
+│ │ Kartu karakter 3                   █ │ │ │ MAGE       │ │
+│ │ ...  (JScrollPane)                 ▼ │ │ │ ARCHER     │ │
+│ └──────────────────────────────────────┘ │ └────────────┘ │
+├──────────────────────────────────────────┴────────────────┤
+│ SOUTH   Total: 9 karakter | Rata-rata Level: ...       v0.5│  ← bar status (BorderLayout)
+└───────────────────────────────────────────────────────────┘
+```
 
 ## Screenshot
 
-**Sebelum (v0.3)**, tampilan polos tanpa gaya:
+**Ukuran awal:**
 
-![MainWindow v0.3](images/tp8_sebelum.png)
+![Ukuran awal](images/sprint5_awal.png)
 
-**Sesudah (v0.4)**, kartu berwarna per role, level ≥ 5 bertulisan emas dan tebal, rata-rata level 4.3:
+**Jendela dilebarkan:**
 
-![MainWindow v0.4](images/sprint4_sesudah.png)
+![Dilebarkan](images/sprint5_lebar.png)
 
-## Mengapa Warna Disimpan di AppTheme, Bukan di Character
+**Jendela dikecilkan sampai scrollbar tampak:**
 
-Warna adalah urusan tampilan, sedangkan `Character` adalah Model yang hanya menyimpan data dan aturan game. Jika warna ditaruh di `Character`, Model harus mengimpor `java.awt.Color` dan menjadi terikat pada library GUI, sehingga melanggar prinsip MVC. Dengan memusatkan warna, font, dan border di `AppTheme` (View), mengganti tema cukup dengan mengedit satu file tanpa menyentuh Model. Method `colorFor(CharacterType)` menerjemahkan role dari Model menjadi warna di View, sehingga arah ketergantungannya satu arah: View membaca Model, tidak sebaliknya.
+![Dikecilkan](images/sprint5_kecil.png)
 
-## Mini-Challenge: Highlight Level Tinggi
+## Tabel Pengamatan Resize
 
-Karakter dengan level ≥ 5 tampil dengan teks emas dan tebal. Batasnya disimpan sebagai konstanta bernama `HIGH_LEVEL_THRESHOLD = 5` di `MainWindow`, bukan angka langsung di dalam `if`, sehingga mudah diganti. Konsep "level tinggi" hanya soal tampilan, bukan aturan game, jadi logikanya berada di View.
+| Tindakan | Prediksi (dari teori) | Hasil nyata |
+|---|---|---|
+| Lebarkan jendela | Hanya CENTER yang melebar. Legenda tetap, header dan bar status melebar tanpa mengubah isi | Sesuai prediksi. Daftar kartu bertambah lebar, legenda tidak berubah, `v0.5` tetap menempel kanan |
+| Tinggikan jendela | CENTER bertambah tinggi, kartu tidak melar karena grid berada di NORTH panel pembungkus | Sesuai prediksi. Kartu tetap setinggi aslinya, sisa ruang kosong berlatar gelap |
+| Kecilkan tinggi | Scrollbar muncul atau bertambah panjang | Sesuai prediksi. Scrollbar vertikal muncul di area daftar |
+| Sempitkan sampai batas | Berhenti di ukuran minimum berkat `setMinimumSize` | Sesuai prediksi. Jendela berhenti di batas minimum |
 
-## Daftar Karakter
+## Struktur Panel Bersarang
 
-| Karakter | Role | Level | Tampilan |
-|---|---|---|---|
-| Arjuna | WARRIOR | 5 | Merah, teks emas dan tebal |
-| Merlin | MAGE | 3 | Biru, teks putih |
-| Athena | ARCHER | 4 | Hijau, teks putih |
-| Gatotkaca | WARRIOR | 7 | Merah, teks emas dan tebal |
-| Morgana | MAGE | 1 | Biru, teks putih |
-| Robin | ARCHER | 6 | Hijau, teks emas dan tebal |
+Jendela utama memakai `BorderLayout` dengan empat wilayah, dan setiap wilayah diisi satu panel yang punya layout sendiri. Wilayah NORTH berisi panel pembungkus ber-`BorderLayout` yang memuat header (judul di WEST, jumlah di EAST) di atas dan panel statistik `GridLayout` 2x2 di bawahnya. Wilayah CENTER berisi `JScrollPane` yang membungkus panel `holder` (`BorderLayout`), dan di dalamnya ada panel kartu `GridLayout(0, 1)` yang ditaruh di NORTH agar kartu tidak melar. Wilayah EAST berisi legenda ber-`BoxLayout` sumbu Y, dan SOUTH berisi bar status ber-`BorderLayout` (teks di WEST, versi di EAST). Dengan susunan ini hanya area CENTER yang tumbuh saat jendela diperbesar.
 
-Rata-rata level: (5 + 3 + 4 + 7 + 1 + 6) ÷ 6 = **4.3**.
+```
+MainWindow (BorderLayout)
+├── NORTH   : panel pembungkus (BorderLayout)
+│             ├── NORTH  : header (BorderLayout)
+│             └── CENTER : statistik (GridLayout 2x2)
+├── CENTER  : JScrollPane → holder (BorderLayout) → kartu (GridLayout 0x1)
+├── EAST    : legenda (BoxLayout Y_AXIS)
+└── SOUTH   : bar status (BorderLayout)
+```
 
-## Dua Properti Tambahan
+## Panel Tambahan: Statistik Role (GridLayout 2x2)
 
-| Properti | Alasan |
+Panel statistik ditempatkan di bawah header dan menampilkan total karakter serta jumlah karakter per role. Wilayah NORTH hanya bisa diisi satu komponen, jadi header dan panel statistik dibungkus satu panel.
+
+**Mengapa GridLayout.** Keempat kotak bobotnya sejajar, jadi grid yang membagi lebar dan tinggi secara merata membuatnya rapi dan seragam pada ukuran jendela berapa pun.
+
+**Layout yang ditolak:**
+
+| Layout | Alasan ditolak |
 |---|---|
-| Tooltip berisi detail HP dan ATK | Kartu sudah menampilkan angka, tetapi tooltip menambah deskripsi role dan rincian statistik tanpa membuat kartu terlalu padat. Informasi tersedia saat dibutuhkan. |
-| Border aksen berbeda per role (`AppTheme.borderFor()`) | Garis aksen di sisi kiri dengan warna role versi gelap membuat role dapat dibedakan lewat bentuk, tidak hanya warna, sehingga tetap terbaca bagi pengguna dengan gangguan penglihatan warna. |
+| `FlowLayout` | Kotak berjajar menurut lebar jendela dan bisa turun baris di tempat yang tidak terduga, sehingga susunan 2x2 tidak terjaga |
+| `BoxLayout` | Hanya mengatur satu sumbu, sehingga susunan dua baris dua kolom butuh panel bersarang tambahan |
+| `null layout` + `setBounds` | Posisi ditulis manual dan tidak menyesuaikan saat jendela di-resize |
+
+Perhitungan jumlah per role (`countByType`) hanya untuk tampilan. Aturan game tetap berada di Model, dan package `model` tidak diubah.
 
 ## Struktur Folder
 
 ```
 CharacterManager2/
 ├── images/
-│   ├── sprint4_sebelum.png
-│   └── sprint4_sesudah.png
+│   ├── sprint5_awal.png
+│   ├── sprint5_lebar.png
+│   └── sprint5_kecil.png
 ├── src/
 │   ├── Main.java
 │   └── com/
@@ -66,4 +105,4 @@ CharacterManager2/
 
 - **Nama:** Jesslin Felixa Pasaribu
 - **NIM:** 253303621224
-- **Link Google Docs (Bagian D):** [Analisis Properti & MVC](https://docs.google.com/document/d/1MCK8LrbO7ynqVNmMdspmIyMJ51wQ2y128mIONJmOQP0/edit?usp=sharing)
+- **Link Google Docs (Bagian D):** [Analisis Layout & MVC](https://docs.google.com/document/d/10ynz0cCNx_jTcdvNMrW05kt78xxrme20qVEivVQBxIE/edit?usp=sharing)
