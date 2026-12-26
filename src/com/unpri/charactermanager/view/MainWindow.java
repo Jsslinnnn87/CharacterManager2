@@ -7,7 +7,6 @@ import java.awt.GridLayout;
 import javax.swing.JScrollPane;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.util.ArrayList;
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
@@ -23,9 +22,10 @@ public class MainWindow extends JFrame {
     private ArrayList<Character> characterList;
     private double averageLevel;
     private static final int HIGH_LEVEL_THRESHOLD = 5;   // batas level tinggi
+    private static final String APP_VERSION = "v0.5";   // satu sumber untuk judul dan bar status
 
     public MainWindow(ArrayList<Character> characterList, double averageLevel) {
-        super("Character Manager v0.5");
+        super("Character Manager " + APP_VERSION);
         this.characterList = characterList;
         this.averageLevel = averageLevel;
 
@@ -138,16 +138,23 @@ public class MainWindow extends JFrame {
         return legend;
     }
 
-        /** SOUTH: bar status rata kiri. */
+            /** SOUTH: teks status di kiri, versi aplikasi di kanan. */
     private JPanel createStatusPanel() {
-        JPanel status = new JPanel(new FlowLayout(FlowLayout.LEFT, 16, 6));
+        JPanel status = new JPanel(new BorderLayout());
         status.setBackground(AppTheme.BG_STATUS);
+        status.setBorder(BorderFactory.createEmptyBorder(6, 16, 6, 16));
 
         JLabel lbl = new JLabel("Total: " + characterList.size() + " karakter  |  Rata-rata Level: "
                 + String.format("%.1f", averageLevel) + "  |  Siap");
         lbl.setFont(AppTheme.FONT_MONO);
         lbl.setForeground(AppTheme.TEXT_MUTED);
-        status.add(lbl);
+
+        JLabel version = new JLabel(APP_VERSION);
+        version.setFont(AppTheme.FONT_MONO);
+        version.setForeground(AppTheme.TEXT_MUTED);
+
+        status.add(lbl, BorderLayout.WEST);
+        status.add(version, BorderLayout.EAST);
         return status;
     }
 }
