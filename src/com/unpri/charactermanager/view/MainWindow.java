@@ -5,6 +5,7 @@ import java.awt.Cursor;
 import java.awt.Font;
 import java.awt.GridLayout;
 import javax.swing.JScrollPane;
+import javax.swing.SwingConstants;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.util.ArrayList;
@@ -41,7 +42,7 @@ public class MainWindow extends JFrame {
         getContentPane().setBackground(AppTheme.BG_MAIN);
         setLayout(new BorderLayout());
 
-        add(createHeaderPanel(), BorderLayout.NORTH);
+        add(createNorthPanel(), BorderLayout.NORTH);
         add(createListArea(), BorderLayout.CENTER);
         add(createLegendPanel(), BorderLayout.EAST);
         add(createStatusPanel(), BorderLayout.SOUTH);
@@ -156,5 +157,50 @@ public class MainWindow extends JFrame {
         status.add(lbl, BorderLayout.WEST);
         status.add(version, BorderLayout.EAST);
         return status;
+    }
+
+        /** NORTH: header di atas, panel statistik 2x2 di bawahnya. */
+    private JPanel createNorthPanel() {
+        JPanel north = new JPanel(new BorderLayout());
+        north.setBackground(AppTheme.BG_MAIN);
+        north.add(createHeaderPanel(), BorderLayout.NORTH);
+        north.add(createStatsPanel(), BorderLayout.CENTER);
+        return north;
+    }
+
+    /** Panel statistik GridLayout 2x2: total dan jumlah karakter per role. */
+    private JPanel createStatsPanel() {
+        JPanel stats = new JPanel(new GridLayout(2, 2, 8, 8));
+        stats.setBackground(AppTheme.BG_MAIN);
+        stats.setBorder(BorderFactory.createEmptyBorder(0, 16, 8, 16));
+
+        stats.add(createStatChip("Total: " + characterList.size(), AppTheme.BG_STATUS));
+        for (CharacterType type : CharacterType.values()) {
+            stats.add(createStatChip(type.name() + ": " + countByType(type),
+                                     AppTheme.colorFor(type)));
+        }
+        return stats;
+    }
+
+    /** Satu kotak statistik. */
+    private JLabel createStatChip(String text, Color background) {
+        JLabel chip = new JLabel(text, SwingConstants.CENTER);
+        chip.setOpaque(true);
+        chip.setBackground(background);
+        chip.setForeground(AppTheme.TEXT_LIGHT);
+        chip.setFont(AppTheme.FONT_MONO);
+        chip.setBorder(AppTheme.CARD_BORDER);
+        return chip;
+    }
+
+    /** Menghitung karakter per role, hanya untuk ditampilkan. */
+    private int countByType(CharacterType type) {
+        int total = 0;
+        for (Character c : characterList) {
+            if (c.getType() == type) {
+                total++;
+            }
+        }
+        return total;
     }
 }
